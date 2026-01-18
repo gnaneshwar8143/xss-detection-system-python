@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureShop - XSS Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    🛒 SecureShop | XSS Detection System
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>🔐 Product Review Security Check</h2>
+        <p>
+            Enter customer input (review / search / feedback) to detect
+            <b>Cross-Site Scripting (XSS)</b> attacks.
+        </p>
+
+        <form method="POST">
+            <textarea name="inputText" placeholder="Enter product review or search text..."></textarea>
+            <br>
+            <button type="submit">Analyze Input</button>
+        </form>
+
+        {% if result %}
+            <div class="result {% if severity == 'Safe' %}safe{% else %}danger{% endif %}">
+                <b>{{ result }}</b><br><br>
+
+                <b>Severity:</b> {{ severity }}<br>
+                <b>Input Length:</b> {{ length }} characters<br>
+
+                {% if patterns %}
+                    <b>Detected Patterns:</b>
+                    <ul>
+                        {% for p in patterns %}
+                            <li>{{ p }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        © 2026 SecureShop | Cyber Security Mini Project
+    </div>
+</div>
+
+</body>
+</html>

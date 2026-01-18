@@ -1,0 +1,6 @@
+
+Time: 2026-01-18 08:31:51.242888
+Severity: Low
+Input: <script>alert(0)</script>
+Patterns: ['<script>', '</script>', 'alert(']
+----------------------------------------
